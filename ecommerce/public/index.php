@@ -10,6 +10,7 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
 });
 
 require_once __DIR__ . '/../app/models/categorie.php';
+require_once __DIR__ . '/../app/models/produit.php';
 
 function page($vue, $donnees = [])
 {
@@ -25,6 +26,23 @@ function page($vue, $donnees = [])
 
 Flight::route('/', function () {
     page('home', ['titre' => 'Accueil']);
+});
+
+Flight::route('/categorie/@id:[0-9]+', function ($id) {
+    $stmt = Flight::db()->prepare('SELECT id, nom FROM categorie WHERE id = :id');
+    $stmt->execute(['id' => $id]);
+    $categorie = $stmt->fetch();
+
+    if (!$categorie) {
+        Flight::notFound();
+        return;
+    }
+
+    page('produits', [
+        'titre' => $categorie['nom'],
+        'categorie' => $categorie,
+        'produits' => produits_par_categorie((int) $id),
+    ]);
 });
 
 Flight::start();
