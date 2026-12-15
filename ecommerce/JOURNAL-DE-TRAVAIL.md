@@ -35,8 +35,8 @@ Une ligne par étape du sujet. Le statut prend l'une des valeurs : `à faire`, `
 | Étape | Tâche | Responsable principal | Aide apportée par | Statut | Commits (hash courts) |
 |---|---|---|---|---|---|
 | 0 | Installation FlightPHP, layout, header, footer, chemins `/assets` |Sitraka|Ando|terminé|9d0c49f|
-| 1 | Table `categorie`, menu issu de la base | Ando | Sitraka | terminé | à créer |
-| 2 | Table `produit`, liste des produits d'une catégorie | | | | |
+| 1 | Table `categorie`, menu issu de la base | Ando | Sitraka | terminé |3f44bed |
+| 2 | Table `produit`, liste des produits d'une catégorie | sitraka| Ando|terminé||
 | 3 | Fiche produit | | | | |
 | 4 | Backoffice : ajout et liste | | | | |
 | 5 | Backoffice : modification | | | | |
@@ -55,8 +55,7 @@ Une entrée par séance de travail et par personne. Écrire l'entrée au moment 
 |15/12/2026|15:02|15:45|Sitraka RAKOTONDRAVAO| 0 | Installation FlightPHP, layout,chemins /assets |`/app/views/layout.php`|installation|Ok|
 |15/12/2026|15:45|16:20|Ando RAMANJATOMANITRA| 0 | header,footer | `app/views/partials/header.php`, `app/views/partials/footer.php` | adaptation de footer et header | OK |
 |15/12/2026|16:20|16:35|Ando RAMANJATOMANITRA| 1 | Création de la table `categorie`, fonction `liste_categories()` et menu dynamique | `sql/schema.sql`, `app/models/categorie.php`, `app/views/partials/header.php`, `public/index.php`, `data/shop.db` | creation et dynamisation de la table categorie | OK |
-| | | | | | | | | |
-| | | | | | | | | |
+|15/12/2026|16:35|16:46|Sitraka RAKOTONDRAVAO|2|Création de la table `produit`, insertion de trois produits par catégorie, création du modèle `produit.php`, de la route `/categorie/@id` et de la vue `produits.php`|`sql/schema.sql`, `app/models/categorie.php`, `app/models/produit.php`, `app/views/produits.php`, `public/index.php`, `data/shop.db`|produits d'une catégorie|OK |
 
 ---
 
