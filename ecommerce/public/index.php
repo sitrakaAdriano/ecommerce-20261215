@@ -9,9 +9,13 @@ Flight::register('db', 'PDO', ['sqlite:' . __DIR__ . '/../data/shop.db'], functi
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
 
+require_once __DIR__ . '/../app/models/categorie.php';
+
 function page($vue, $donnees = [])
 {
-    Flight::render('partials/header', [], 'header');
+    Flight::render('partials/header', [
+        'categories' => liste_categories(),
+    ], 'header');
     Flight::render('partials/footer', [], 'footer');
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', $donnees + ['titre' => $donnees['titre'] ?? 'Hexashop']);

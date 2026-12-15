@@ -8,9 +8,13 @@
                     </a>
                     <ul class="nav">
                         <li class="scroll-to-section"><a href="/" class="active">Home</a></li>
-                        <li class="scroll-to-section"><a href="/categorie/1">Men's</a></li>
-                        <li class="scroll-to-section"><a href="/categorie/2">Women's</a></li>
-                        <li class="scroll-to-section"><a href="/categorie/3">Kid's</a></li>
+                        <?php foreach ($categories as $categorie): ?>
+                            <li class="scroll-to-section">
+                                <a href="/categorie/<?= (int) $categorie['id'] ?>">
+                                    <?= htmlspecialchars($categorie['nom'], ENT_QUOTES, 'UTF-8') ?>
+                                </a>
+                            </li>
+                        <?php endforeach; ?>
                         <li class="submenu">
                             <a href="javascript:;">Pages</a>
                             <ul>
