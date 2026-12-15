@@ -67,28 +67,28 @@ Un bloc par prompt. Copier le modèle.
 
 ### Prompt n° 1
 
-- **Date et heure :**
-- **Auteur :** Prénom NOM
-- **Outil et modèle :** (exemple : Claude Sonnet, ChatGPT, GitHub Copilot)
-- **Étape concernée :**
-- **Objectif visé :**
+- **Date et heure :** 15/12/2026 à 16:53
+- **Auteur :** Ando RAMANJATOMANITRA
+- **Outil et modèle :** GitHub Copilot SDK dans VS Code
+- **Étape concernée :** 0
+- **Objectif visé :** Corriger la page blanche affichée sur `localhost:8000` et restaurer la page e-commerce.
 
 **Prompt envoyé :**
 
 ```text
-(coller ici le prompt complet)
+pourquoi page blanche dans localhost 8000 et non la page de ecommerce?
 ```
 
 **Réponse de l'IA (résumé en 2 à 5 lignes) :**
 
-> ...
+> L'IA a contrôlé la syntaxe PHP, les modules SQLite et les fichiers nécessaires. Elle a constaté que `public/index.php` avait une taille de 0 octet. Le point d'entrée a été restauré avec l'autoload FlightPHP, l'inscription de la base SQLite, la fonction `page()` et la route `/`.
 
-**Utilisation de la réponse :** `utilisée telle quelle` / `utilisée après modification` / `rejetée`
+**Utilisation de la réponse :** `utilisée telle quelle`
 
-- **Modifications faites par l'étudiant et raison :**
-- **Vérification :** comment la réponse a été testée (exécution, test dans le navigateur, lecture du code)
-- **Fichier(s) et commit concernés :**
-- **Explication personnelle :** expliquer en 2 phrases le fonctionnement du code obtenu, avec les mots de l'étudiant
+- **Modifications faites par l'étudiant et raison :** Le code a été ajouté dans `public/index.php` parce que le fichier était vide. Il fallait redéfinir les paramètres FlightPHP et la route principale pour que le serveur affiche une page.
+- **Vérification :** Validation avec `php -l public/index.php`, lancement du serveur PHP sur le port 8000, puis requête HTTP sur `http://127.0.0.1:8000/`. La réponse contient désormais le layout, le header et la bannière Hexashop.
+- **Fichier(s) et commit concernés :** `ecommerce/public/index.php` ; commit à créer.
+- **Explication personnelle :** Le fichier `public/index.php` est le point d'entrée unique du projet. S'il est vide, PHP ne charge pas FlightPHP, les vues ni la route `/`, donc le serveur retourne une réponse vide. La restauration du fichier permet à FlightPHP de charger le layout et le contenu de l'accueil.
 
 ### Prompt n° 2
 
@@ -120,7 +120,7 @@ Un bloc par prompt. Copier le modèle.
 
 | N° | Auteur | Étape | Utilisation (telle quelle, modifiée, rejetée) | Commit |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | Ando RAMANJATOMANITRA | 0 | telle quelle | à créer |
 | 2 | | | | |
 
 ---
